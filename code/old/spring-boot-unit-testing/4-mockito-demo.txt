@@ -1,0 +1,20 @@
+When implementing unit tests for a service in Spring Boot while mocking the DAO (Data Access Object), you are primarily verifying the following aspects:
+
+1. Service Logic
+The core purpose of mocking the DAO is to isolate the service logic. You ensure that the business logic within the service methods behaves as expected, regardless of the actual database layer. For instance, if the service has complex decision-making or calculations, those should be tested independently 
+of the persistence layer.
+
+2. DAO Interaction
+You verify how the service interacts with the DAO. This includes ensuring:
+The correct methods of the DAO are invoked (e.g., save(), findById(), deleteById()).
+The DAO is called with the correct arguments (like a specific student object or ID).
+The interaction happens the correct number of times, such as whether the DAO method is invoked exactly once.
+
+3. Service Output
+You check whether the service returns the expected output or response, given certain mocked DAO responses. For example, if you mock the DAO to return a specific object or Optional.empty(), you can validate whether the service responds appropriately.
+
+4. Exception Handling
+If the DAO layer throws exceptions, you test how the service handles these exceptions. For instance, if the DAO throws a DataAccessException, the service might handle it and throw a custom ServiceException. You verify this behavior.
+
+5. No Actual Database Involvement
+Since you are mocking the DAO, there is no need to involve the actual database. You can simulate DAO behavior (like returning predefined values or throwing exceptions) without making real database calls, making the test fast and focused solely on service logic.

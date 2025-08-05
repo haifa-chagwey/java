@@ -1,0 +1,69 @@
+Commands:
+
+Docker:
+
+mvn clean package -P build-docker-image
+docker compose up -d (running docker compose file)
+docker compose pull // pull images
+docker compose down
+docker logs api-gateway
+docker logs eureka-server
+
+
+C:\Users\HaifaCHAGWEY>docker exec -it postgres bash
+root@9c21207f77a5:/# su - postgres
+postgres@9c21207f77a5:~$ psql
+psql (17.1 (Debian 17.1-1.pgdg120+1))
+Type "help" for help.
+
+postgres=# \c notification
+You are now connected to database "notification" as user "postgres".
+notification=# select * from notification
+notification-# \c notification;
+You are now connected to database "notification" as user "postgres".
+notification-# select * from notification;
+notification=# \x
+Expanded display is on.
+notification=# select * from notification;
+
+Kubernetes:
+
+docker run --rm -p 80:80 amigoscode/kubernetes:hello-world
+
+kubectl run hello-world --image=amigoscode/kubernetes:hello-world --port=80 // pod/hello-world created
+
+kubectl get pods //
+NAME          READY   STATUS    RESTARTS   AGE
+hello-world   1/1     Running   0          18m
+-------------------------------------------------------------------
+kubectl port-forward pod/hello-world 8080:80 //
+
+Forwarding from 127.0.0.1:8080 -> 80
+Forwarding from [::1]:8080 -> 80
+
+-------------------------------------------------------------------
+
+kubectl delete pod hello-world
+
+-------------------------------------------------------------------
+minikube start
+minikube status
+
+C:\Users\HaifaCHAGWEY\Desktop\github\amigoscode-micro-services> cd k8s/minikube
+C:\Users\HaifaCHAGWEY\Desktop\github\amigoscode-micro-services\k8s\minikube> kubectl apply -f bootstrap/postgres
+C:\Users\HaifaCHAGWEY\Desktop\github\amigoscode-micro-services\k8s\minikube> kubectl get pods -w
+ContainerCreating: pulling the image from docker hub
+C:\Users\HaifaCHAGWEY\Desktop\github\amigoscode-micro-services\k8s\minikube> kubectl describe pod postgres-0
+C:\Users\HaifaCHAGWEY\Desktop\github\amigoscode-micro-services\k8s\minikube> kubectl logs postgres-0
+minikube ssh
+cd /
+cd mnt/
+ls
+output: data
+kubectl exec -it postgres-0 -- psql -U postgres // loginto DB
+/l // get databases
+create database Customer
+
+kubectl get all // get all ressources
+minikube service --url rabbitmq // get service url
+minikube service --url zipkin

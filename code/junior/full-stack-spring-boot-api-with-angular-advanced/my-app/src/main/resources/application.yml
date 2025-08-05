@@ -1,0 +1,29 @@
+## Banner info
+application:
+  title: Spring Boot Profiles
+  version: v1.0.0
+
+## Profile
+spring:
+  profiles:
+    active: ${ACTIVE_PROFILE:dev}
+  # Set this value either in the application or in the POM file ()
+  #    active: @spring.profiles.active@
+
+#  sql:
+#    init:
+#      mode: always
+
+## Spring DATASOURCE (DataSourceAutoConfiguration & DataSourceProperties)
+  datasource:
+    driver-class-name: ${DATASOURCE_DRIVER}
+    url: ${DATASOURCE_URL}
+    username: ${DATASOURCE_USERNAME}
+    password: ${DATASOURCE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: create
+
+# Server Config
+server:
+  port: ${CONTAINER_PORT:8000}

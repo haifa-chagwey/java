@@ -1,0 +1,76 @@
+REST API = RESTful API 
+=
+REST Web Services = RESTful Web Services
+=
+REST Services = RESTful Services
+
+JSON = JavaScript Object Notation
+Lightweight data format for storing and exchanging data, plain text
+
+Client
+My CRM Application --Http Request--> CRM REST Service
+		   <--Http Response-- 
+
+MIME Content Types
+The message format is described by MIME content type (Multipurpose Internet Mail-Extension)
+Basic syntax: type/sub-type (Examples: text/html, text/plain, application/json, application/xml)
+
+
+HTTP Request Message:
+Request line: the HTTP command(GET, POSt, UPDATE, DELETE)
+Header variables: request metadata
+Message body: contents of message
+
+HTTP Response Message:
+Response line: sever protocol, status code
+Header variables: request metadata
+Message body: contents of message
+
+Status Codes:
+100-199 informational
+200-299 Successful
+300-399 Redirection
+400-499 client eroor (401 Authentication Required, 404 File Not Found)
+500-599 Server error (500 Internal Server Error)
+
+Part9:
+Java JSON Data Binding:
+. Data binding is the process of converting JSON data to a Java POJO (Plain Old Java Object)
+JSON ---> Java POJO
+     <---
+. Also khown as Mapping, Serialization/ Deserialisation, Marshalling/Unmarshalling
+
+JSON Data Binding with Jackson:
+Spring uses Jackson Project behind the scenes.
+Spring Boot Starter Web automatically includes dependency for Jackson.
+Jackson handles data binding between JSON and Java POJO.
+By default, Jackson will call appropriate getter/setter methods.
+
+{				
+ "id": 14,
+ "firstName":"Mario",	--->	Java POJO: Student
+ "lastname":"Rossi",		
+ "active":true
+}
+
+JSON to Java POJO .. call setter methodS on POJO
+call setId(), setFirstName(), setLastName(), setActive()
+
+				{				
+ 				 "id": 14,
+ 				 "firstName":"Mario",	
+ Java POJO: Student    --->	 "lastname":"Rossi",		
+ 				 "active":true
+				}
+
+Java POJO TO JSON .. call getter methods on POJO
+call getId(), getFirstName(), getLastName(), getActive()
+
+. When building Spring Rest applications
+. Json data being passed to REST controller is converted to POJO.
+. Java object being returned from REST controller is converted to JSON.
+
+REST Client ---> Spring REST ---> REST Service (We will return Student)
+		 - Jackson
+	(Jackson will convert 		
+		Student to JSON)

@@ -1,0 +1,6 @@
+AWS Key Services
+
+Elastic Cloud Compute (EC2): Remote VM
+Elastic Beanstalk: Deploy web applications
+Relational Database Service (RDS): Database in the cloud
+Route 53: Route custom domain names

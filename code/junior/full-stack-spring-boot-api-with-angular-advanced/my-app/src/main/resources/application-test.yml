@@ -1,0 +1,25 @@
+CONTAINER_PORT: 8086
+ACTIVE_PROFILE: test
+DATASOURCE_DRIVER: org.h2.Driver
+DATASOURCE_URL: jdbc:h2:mem:testdb
+DATASOURCE_USERNAME: sa
+DATASOURCE_PASSWORD: password
+
+#sql:
+#  script:
+#    create:
+#      history:
+#        grade: insert into history_grade(id,student_id,grade) values (1,1,100.00)
+#      math:
+#        grade: insert into math_grade(id,student_id,grade) values (1,1,100.00)
+#      science:
+#        grade: insert into science_grade(id,student_id,grade) values (1,1,100.00)
+#      student: insert into student(id,firstname,lastname,email_address) values (1,'Eric', 'Roby', 'eric.roby@gmail.com')
+#    delete:
+#      history:
+#        grade: DELETE FROM history_grade
+#      math:
+#        grade: DELETE FROM math_grade
+#      science:
+#        grade: DELETE FROM science_grade
+#      student: DELETE FROM student

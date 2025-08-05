@@ -1,0 +1,11 @@
+@Profile annotation associates a bean to a particular profile. For example, let’s consider a scenario: We need a bean that should only be active during development, but not production. It will only be present in the container during development. In production, it won’t be active. Below code demonstrates the concept:
+
+@Profile("dev") 
+@Component 
+public class MyBeanConfig{...}
+
+Exclude a bean from  a profile
+
+@Profile("!dev") 
+@Component 
+public class MyBeanConfig {...}

@@ -1,0 +1,17 @@
+Steps:
+
+Creating parent module
+Creating Customer module
+Creating Fraud Module
+Setting Microservices communication between Customer and Fraud modules using Rest Template
+Creating Eureka server module
+Setting Microservices communication between Customer and Fraud modules using Open Feign instead of Rest Template
+Creating Notification module
+Implementing distributed tracing using Zipkin
+Setting API Gateway With Spring Cloud Gateway
+Implementing a message queue using RabbitMQ
+Packaging Microservices to Runnable Jar
+
+Packaging Jars to Docker Images
+Deploying Postgres RabbitMQ and Zipkin to k8s
+

@@ -1,0 +1,125 @@
+Notes: 
+
+Load balancer is the entry point
+
+We are no longer need for Eureka server and config server because Kubernetes can be reponsible for this. Kuberenets offer us a Discovery server for free.
+Spring has his own Load balancer
+You would never manage a load balancer you would pay for another person to manage it, you just have to focus on business logic
+
+-----------------------------------------------------------------------------------------------------
+We set the communication between services using Rest Template or Open feign
+Use fully managed load balancer: Cloud Load balancer, AWS load balancer ..
+
+-----------------------------------------------------------------------------------------------------
+Kafka
+RabbitMQ
+Amazaon SQS (simple queue service)
+
+-------------------------------------------------------------------------
+
+Publisher --> Broker --> Consumer
+AMQP (Advanced Message Queuing Protocol) is a messaging protocol that enables conforming client applications to communicate with conforming messaging
+middleware brokers.
+Brokers and their role:
+Messaging brokers receive messages from publishers (applications that publish them, also known as producers) and route them to consumers (applications that 
+process them).
+Since it is a network protocol, the publishers, consumers and the broker can all reside on different machines.
+
+build the functionality that allows any producer to messages to topic exchange
+
+2+3: RabbitMQConfig
+4+5: NotificationConfig
+6: RabbitMQMessageProducer
+
+-------------------------------------------------------------------------
+
+Kuberenetes orchestreates applications(pods/containers)
+deploys and manages containers
+Scale up and down according demand
+Zero downtime deployments
+Rollbacks
+
+
+
+kubernetes cluster = set of nodes
+node = VM (Virtual Machine) or Physical Machine running on the cloud (AWS - Azure - Google Cloud)
+
+kubernetes cluster = master node (brain of cluster) + worker node(s)(where application runs)
+they communicate to each other via Kubelet
+
+------------------------------------------
+
+master node contains the Control Plane
+Control Plane = API server/api + Scheduler/sched + Cluster Store/etcd + Controller Manager/c-m + Cloud Controller Manager/c-c-m 
+(which talks to cloud provider such AWS, Azure or Google Cloud)
+
+these components communicate to each other using API server
+
+worker node = set of pods
+worker node = kubelet + Container Runtime + Kube Proxy
+
+Running Kubernetes in yourself. Which is really hard
+Managed Kubernetes:
+- EKS: Elastic Kubernetes Service
+- GKE: Google Kubernetes Engine
+- AKS: Azure Kubernetes
+and other cloud providers
+
+Running Kube cluster locally: local cluster
+minikube, kind, docker 
+for leanrning purposes
+
+
+Pods:
+
+A pod is the smallest deployable unit in Kubernetes and not containers
+
+pod = Main container + init container + side container + volumes(this is where containers share data between them)
+containers within a pod communicate to each other using localhost: + port they expose 
+a pod has unique IP address
+
+Group of 1 or more container
+Represents a running process
+Share Network and Volumes
+Never Create Pods on its own. Use controllers instead such deployment, 
+pods are are ephemeral(lives for a short period of time, they can die) and disposable
+Never deploy pods using kind:Pod
+container is the smallest unit in docker and pod is the smallest unit in kubernetes
+Deplyoments
+manage pods through deployments
+create replicaset
+
+we have installed Minikube
+we have now a local cluster with one node, this is the master node that contains the control plane with its components
+our machine using Kubectl to interact with the cluster
+a pod is a collection of one or many containers
+
+We no longer need Eureka for service discovery because Kubernetes offer this us for free
+We do not need a service for notification, because it just talks to RabbitMQ to pull messages
+we use the name of the Kuberenetes service instead of the name of the container
+
+------------------------------------------------------------------------------------
+postgres, zipkin and rabbitmq are dependencies for customer, fraud and notification microservices
+------------------------------------------------------------------------------------
+We should never deploy postgres on kubernetes (in production), we should use a manage solution such Amazon RDS(Relational Database Service) ..
+------------------------------------------------------------------------------------
+
+Posgtres: pod + service + volume + volume claim + stateful set
+Zipkin: pod + service + stateful set
+RabbitMQ: pod + service + volume + stateful set
+
+Customer: pod + service + deployment
+Fraud: pod + service + deployment
+Notification: pod + deployment
+
+Postgres, Zipkin and RabbitMQ are dependencies for Customer, Fraud and Notification
+
+------------------------------------------------------------------------------------
+2 consumers reading from the same topic
+
+Securing APIs:
+API Key 
+Oauth2 with KeyCloak
+
+the client should provide a key when sending a requet qhich is responsable for accessing applications
+within the api Gateway the check happens

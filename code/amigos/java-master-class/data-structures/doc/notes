@@ -1,0 +1,9 @@
+//        The Hash function produces the Hash code
+//        The key pass through the hash function to produce the hash code
+//        The hash code is the mapping the object to its integer value
+//        The hash function will produce the same hash code for the object
+
+//    Map is an interface and that has a couple of implementations
+//    A map is a collection of key, value pairs
+//    A map cannot contain duplicate keys
+//    Each key can map to at most one value

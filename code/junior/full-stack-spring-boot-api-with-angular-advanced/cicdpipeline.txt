@@ -1,0 +1,21 @@
+There is many and different tools and platforms that we can use to build a ci cd pipeline
+We will use GitHub and AWS
+the push of code to GitHub will trigger the entire ci cd pipeline process until the code is deployed
+the code is deployed to a test envirnment before is deployed to a production environment
+After everything has been approved, it gets deployed to the production environment
+When the code is pushed but not deployed that the DI
+When the code is deployed that's CD
+
+1. Continuous Integration (CI)
+When a developer pushes code to a Git repository (e.g., GitLab, GitHub), Jenkins automatically triggers a build. Jenkins will:
+
+Pull the latest code from the repository.
+Run the tests (e.g., unit tests, integration tests).
+Package the Spring Boot application into a JAR file using Maven.
+Optionally, store the build artifact (JAR) or push it to a repository like Nexus or Artifactory.
+2. Continuous Deployment (CD)
+Once the application is successfully built and tested, Jenkins can deploy it to different environments like staging or production. For example, it could:
+
+Deploy the JAR to a server.
+Orchestrate Docker container builds if the Spring Boot app is dockerized.
+Notify the team about the deployment status.

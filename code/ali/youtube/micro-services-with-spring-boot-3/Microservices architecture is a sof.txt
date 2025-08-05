@@ -1,0 +1,27 @@
+Microservices architecture is a software development approach that structures an application as a collection of loosely coupled small and independently deployable services
+each service is designed to perform a specific funtion and communicates with other services through an API or a messaging protocol
+This architectual style promotes modularity, flexibility and scalability as each service can be deployed and maintained independently of the others
+this allows for easier updates faster release cycles and inroved fault tolerance as a failure in one service does not necessarily affect the entire application
+you can use different technologies and programmimg langauges for different services depending on their specific requirements and functionalities
+
+-----------------------------------------------
+ Microservices architecture is based on several components that should be there
+
+API Gateway
+Eureka (Discovery server)
+Configuration server
+
+when we send a request from the internet or from the outside of our ecosystem
+Api Gateway is our entry point, it is responsible of intercepting or receiving all the requests and then redirecting them to the correct service
+gateway for the all the incoming and outhgoing requests
+
+each service will communicate with a database running on docker
+implement distributed tracing (trace all the requests of our application to Zipkin)
+
+each microservice when it starts, it should register itself into the Discovery server
+
+the Discovery server will be also used by the API Gateway to determine the running services
+
+In order to have a better control on the configuration, we will create a configuration service where we will externalize all the configuration of our application (Eureka server, microservice, API Gateway)
+
+All the microservices, Eureka server and the API Gateway will pull the configuration from the config server

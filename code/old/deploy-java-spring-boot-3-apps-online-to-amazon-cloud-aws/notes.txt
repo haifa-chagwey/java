@@ -1,0 +1,7 @@
+At a hight level, you can think of AWS as 
+
+Online hosting service
+Deploy web applications
+Deploy databases
+
+Once deployed, your apps are available online

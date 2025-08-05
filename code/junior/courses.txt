@@ -1,0 +1,10 @@
+Spring Boot API with Angular: CRUD
+Spring Security with JSON Web Token and Refresh Token
+Full Stack Spring Boot API with Angular: CRUD
+Spring Boot and Angular with RxJS State Management: CRUD
+JSON Web Token (JWT) with Spring Security And Angular: CRUD with login
+Full Stack Spring Boot API with Angular (ADVANCED)
+Spring Boot Micro Services with Angular (PROFESSIONAL)
+
+Full Stack ReactJS with Spring Boot: CRUD
+Spring Security with ReactJS: CRUD with login

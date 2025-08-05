@@ -1,0 +1,55 @@
+postgres: 5432
+zipkin: 9411
+rabbitmq: 5672
+
+customer: 8080
+fraud: 8081
+notification: 8082
+-------------------------------
+Services Registered with Eureka:
+
+Customer
+Fraud
+Notification
+API Gateway
+-------------------------------
+
+Default profile:
+using discovery server | without using discovery server
+
+clients module: FraudClient.java
+@FeignClient(name="fraud") | @FeignClient(name="fraud", url = "http://localhost:8080")
+
+customer module: application.yml
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/customer
+  zipkin:
+    base-url: http://localhost:9411
+  rabbitmq:
+    addresses: localhost:5672
+
+api-gateway module: application.yml
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: customer
+          uri: lb://customer
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: customer
+          uri: http://localhost:8080
+	
+Docker profile:
+
+using discovery server
+clients module: FraudClient.java
+@FeignClient(name="fraud") | @FeignClient(name="fraud", url = "http://customer:8080")
+
+
+kube profile:
+using discovery server
+without using discovery server

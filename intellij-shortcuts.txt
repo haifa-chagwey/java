@@ -1,0 +1,6 @@
+taskkill /IM idea64.exe /F
+
+alt + j: Select all occurrences of the same word one by one
+Windows + ; (semicolon): Open the emoji picker
+ctrl + (-> or <-): Moving word by word  
+ctrl + d: Double a line
